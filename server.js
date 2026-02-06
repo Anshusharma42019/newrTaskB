@@ -13,10 +13,22 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "https://newr-task-b.vercel.app",
+    "https://new-taskf.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5000"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // Routes
+app.get('/', (req, res) => {
+  res.json({ message: 'Task Manager API is running' });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/tasks', taskRoutes);
